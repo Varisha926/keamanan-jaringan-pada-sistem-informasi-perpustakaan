@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perpustakaan Digital - Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">📚</div>
+      <h1>Perpustakaan Digital</h1>
+      <p class="subtitle">Sistem Informasi Perpustakaan — Login</p>
+
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="admin / pustakawan / anggota" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+
+        <button type="submit" id="loginBtn">Masuk</button>
+      </form>
+
+      <div id="errorBox" class="error-box" style="display:none;"></div>
+
+      <div class="hint-box">
+        <strong>Akun demo:</strong>
+        <table>
+          <tr><td>admin</td><td>admin123</td></tr>
+          <tr><td>pustakawan</td><td>pustak123</td></tr>
+          <tr><td>anggota</td><td>anggota123</td></tr>
+        </table>
+      </div>
+
+      <div class="security-note">
+        🔒 Login diproses melalui <b>Apache APISIX</b> (rate limited, JWT-secured)
+      </div>
+    </div>
+  </div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

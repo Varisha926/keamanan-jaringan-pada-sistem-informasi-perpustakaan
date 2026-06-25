@@ -1,0 +1,112 @@
+networks:
+  perpustakaan-net:
+    driver: bridge
+
+volumes:
+  etcd_data:
+  hertzbeat_data:
+
+services:
+
+  perpustakaan-api:
+    build: ./app
+    container_name: perpustakaan-api
+    restart: unless-stopped
+    networks:
+      - perpustakaan-net
+    expose:
+      - "5000"
+    environment:
+      FLASK_ENV: production
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.15
+    container_name: etcd
+    restart: unless-stopped
+    networks:
+      - perpustakaan-net
+    command:
+      - /usr/local/bin/etcd
+      - --advertise-client-urls=http://0.0.0.0:2379
+      - --listen-client-urls=http://0.0.0.0:2379
+    ports:
+      - "2379:2379"
+
+  apisix:
+    image: apache/apisix:3.8.0-debian
+    container_name: apisix
+    restart: unless-stopped
+    networks:
+      - perpustakaan-net
+    depends_on:
+      - etcd
+    ports:
+      - "9080:9080"
+      - "9443:9443"
+      - "9180:9180"
+      - "9091:9091"
+    volumes:
+      - ./apisix/conf/config.yaml:/usr/local/apisix/conf/config.yaml:ro
+
+  skywalking-oap:
+    image: apache/skywalking-oap-server:9.7.0
+    container_name: skywalking-oap
+    restart: unless-stopped
+    networks:
+      - perpustakaan-net
+    environment:
+      SW_STORAGE: h2
+    ports:
+      - "11800:11800"
+      - "12800:12800"
+
+  skywalking-ui:
+    image: apache/skywalking-ui:9.7.0
+    container_name: skywalking-ui
+    restart: unless-stopped
+    networks:
+      - perpustakaan-net
+    depends_on:
+      - skywalking-oap
+    environment:
+      SW_OAP_ADDRESS: http://skywalking-oap:12800
+    ports:
+      - "8080:8080"
+
+  hertzbeat:
+    image: tancloud/hertzbeat
+    container_name: hertzbeat
+    restart: unless-stopped
+    networks:
+      - perpustakaan-net
+    ports:
+      - "1157:1157"
+    volumes:
+      - hertzbeat_data:/opt/hertzbeat/data
+    environment:
+      TZ: Asia/Jakarta
+
+  frontend:
+    build: ./frontend
+    container_name: perpustakaan-frontend
+    restart: unless-stopped
+    networks:
+      - perpustakaan-net
+    ports:
+      - "8081:80"
+    depends_on:
+      - apisix
+
+  tomcat:
+    image: tomcat:10.1
+    container_name: apache-tomcat
+    restart: unless-stopped
+    networks:
+      - perpustakaan-net
+    ports:
+      - "8082:8080"

@@ -1,0 +1,17 @@
+server:
+  port: 1157
+
+spring:
+  application:
+    name: hertzbeat
+
+common:
+  queue:
+    type: memory
+
+warehouse:
+  store:
+    td-engine:
+      enabled: false
+    jpa:
+      enabled: true

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perpustakaan Digital - Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo">📚</span>
+        <span class="brand">Perpustakaan Digital</span>
+      </div>
+      <div class="topbar-right">
+        <span id="userBadge" class="user-badge">-</span>
+        <button id="logoutBtn" class="btn-ghost">Keluar</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="buku">📖 Katalog Buku</button>
+      <button class="tab" data-tab="peminjaman">🔄 Peminjaman</button>
+      <button class="tab" id="tabLaporan" data-tab="laporan" style="display:none;">📊 Laporan</button>
+      <button class="tab" id="tabAdmin" data-tab="admin" style="display:none;">⚙️ Kelola Buku</button>
+    </nav>
+
+    <main class="content">
+
+      <!-- TAB: Katalog Buku -->
+      <section id="panel-buku" class="panel active">
+        <div class="panel-header">
+          <h2>Katalog Buku</h2>
+          <button id="refreshBuku" class="btn-secondary">↻ Refresh</button>
+        </div>
+        <div id="bukuStatus" class="status-msg"></div>
+        <div id="bukuList" class="card-grid"></div>
+      </section>
+
+      <!-- TAB: Peminjaman -->
+      <section id="panel-peminjaman" class="panel">
+        <div class="panel-header">
+          <h2>Daftar Peminjaman</h2>
+          <button id="refreshPinjam" class="btn-secondary">↻ Refresh</button>
+        </div>
+        <div id="pinjamStatus" class="status-msg"></div>
+        <table class="data-table" id="pinjamTable">
+          <thead><tr><th>ID</th><th>User</th><th>Buku ID</th><th>Tanggal</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- TAB: Laporan (admin/pustakawan only) -->
+      <section id="panel-laporan" class="panel">
+        <div class="panel-header">
+          <h2>Laporan Operasional</h2>
+          <button id="refreshLaporan" class="btn-secondary">↻ Refresh</button>
+        </div>
+        <div id="laporanStatus" class="status-msg"></div>
+        <div id="laporanCards" class="stat-grid"></div>
+      </section>
+
+      <!-- TAB: Admin - Kelola Buku -->
+      <section id="panel-admin" class="panel">
+        <div class="panel-header">
+          <h2>Kelola Buku (Admin/Pustakawan)</h2>
+        </div>
+        <form id="addBookForm" class="inline-form">
+          <input type="text" id="newJudul" placeholder="Judul buku baru" required>
+          <input type="number" id="newStok" placeholder="Stok" min="0" required>
+          <button type="submit">+ Tambah Buku</button>
+        </form>
+        <div id="adminStatus" class="status-msg"></div>
+      </section>
+
+    </main>
+
+    <footer class="security-footer">
+      🔐 Diamankan oleh Apache APISIX (JWT + Rate Limiting) · Apache Fortress (RBAC)
+      · Apache SkyWalking (Tracing) · Apache HertzBeat (Monitoring)
+    </footer>
+  </div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
